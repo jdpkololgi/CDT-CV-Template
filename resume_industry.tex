@@ -1,0 +1,38 @@
+%% Industry résumé -- AI scientist / research scientist roles
+%% Single column, standard headings, no icons: parses cleanly in applicant-tracking systems
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,left=1.5cm,right=1.5cm,top=1.2cm,bottom=1.2cm]{geometry}
+\input{config/cv_style.tex}
+\input{content/personal.tex}
+\input{content/experience.tex}
+\academicfalse
+\hypersetup{pdftitle={Dakshesh Kololgi -- Resume},pdfauthor={Dakshesh Kololgi}}
+\pagestyle{empty}
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+% plain uppercase headings (small caps can split words in ATS text extraction)
+\titleformat{\section}{\large\bfseries\color{heading}}{}{0pt}{\MakeUppercase}[\vspace{-0.5ex}{\color{headingrule}\titlerule[0.8pt]}]
+
+\begin{document}
+\makeheader{Machine Learning Researcher \textbar{} Generative Models \textbar{} Simulation-Based Inference}
+
+\medskip
+I build generative models to infer hidden physical structure from sparse observations. My research tests which spatial patterns these models recover and how reliably they quantify uncertainty on new data.
+
+\section{Experience}
+\input{content/phd.tex}
+\oncology
+\homeoffice
+
+\section{Selected Publication}
+\me, Naidoo, K., Saintonge, A. and Lahav, O. (2026).
+\textit{Learning the cosmic web: graph-based classification of simulated galaxies by their dark matter environments}. RAS Techniques and Instruments.
+\href{https://doi.org/10.1093/rasti/rzag025}{doi:10.1093/rasti/rzag025}
+
+\section{Technical Skills}
+\skillline{Modelling}{Conditional flow matching, simulation-based inference, graph neural networks, 3D U-Nets, posterior calibration, causal inference}
+\skillline{Computing}{Python, PyTorch, PyTorch Geometric, JAX, Git, GPU computing on NERSC Perlmutter (Slurm)}
+
+\section{Education}
+\input{content/education.tex}
+
+\end{document}

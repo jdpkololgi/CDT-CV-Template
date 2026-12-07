@@ -1,3 +1,18 @@
+## Repo layout (Dakshesh's job-application CVs)
+
+| File | Purpose |
+|---|---|
+| `cv_academic.tex` | Academic CV for postdocs and fellowships (multi-page) |
+| `resume_industry.tex` | One-page résumé for AI scientist / research scientist roles; single column, parses cleanly in applicant-tracking systems |
+| `main.tex` | Original CDT AltaCV version (CDT mailing list); not updated from `content/` |
+| `content/*.tex` | **Single source of truth**: contact, PhD, experience, publications, talks, service, skills, education, referees. Use `\onlyacad{...}` / `\onlyind{...}` for audience-specific bullets |
+| `config/cv_style.tex` | Shared style for the two new documents |
+| `applications/` | Per-application tailored copies, cover letters and statements |
+
+On Overleaf, choose which file to compile via **Menu → Main document**. Compile with pdfLaTeX.
+
+---
+
 ## CV Template for group CDT CV mailing list
 
 Upload this into [overleaf](https://www.overleaf.com), or download and use a LaTeX editor of your choice to begin editing.

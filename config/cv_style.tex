@@ -1,0 +1,71 @@
+%% Shared preamble for cv_academic.tex and resume_industry.tex
+%% (main.tex keeps the original CDT AltaCV layout and does not use this file)
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{lato.sty}
+  {\usepackage[default]{lato}}
+  {\usepackage[scaled=0.92]{helvet}\renewcommand{\familydefault}{\sfdefault}}
+% make ligatures/accents copy-paste correctly (helps ATS parsing)
+\ifdefined\pdfgentounicode\input{glyphtounicode}
+\pdfgentounicode=1\fi
+
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{etoolbox}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[hidelinks]{hyperref}
+
+%% UCL palette (as in config/header_settings.tex)
+\definecolor{ucl_pink}{HTML}{AC145A}
+\definecolor{ucl_navy}{HTML}{002248}
+\definecolor{ucl_pink_muted}{HTML}{DEB8C3}
+\definecolor{bodytext}{HTML}{1A1A1A}
+\definecolor{meta}{HTML}{555555}
+\colorlet{heading}{ucl_pink}
+\colorlet{headingrule}{ucl_pink_muted}
+\colorlet{accent}{ucl_navy}
+\color{bodytext}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent}
+
+%% Audience toggle: set \academictrue or \academicfalse in the top-level file
+\newif\ifacademic
+\newcommand{\onlyacad}[1]{\ifacademic#1\fi}
+\newcommand{\onlyind}[1]{\ifacademic\else#1\fi}
+
+%% Layout
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=1pt,topsep=2pt,parsep=0pt,label={\small\textbullet}}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=3pt,topsep=2pt,parsep=0pt}
+\titleformat{\section}{\large\bfseries\scshape\color{heading}}{}{0pt}{}[\vspace{-0.5ex}{\color{headingrule}\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+
+%% Header: \makeheader{tagline}
+\newcommand{\sep}{\enspace{\color{meta}|}\enspace}
+\newcommand{\makeheader}[1]{%
+  \begin{center}
+    {\fontsize{22}{26}\selectfont\bfseries\color{accent}\myname}\\[3pt]
+    {\large\color{heading}#1}\\[5pt]
+    {\small\ifacademic\myemail\else\myemailalt\fi\sep\mylocation\sep\myphone}\\[2pt]
+    {\small\mygithub\sep\href{https://www.linkedin.com/in/dakshesh-kololgi-0305649b}{LinkedIn}}
+  \end{center}\vspace{-4pt}}
+
+%% \cventry{role}{organisation}{dates}{location}
+\newcommand{\cventry}[4]{%
+  \par\addvspace{4pt}\noindent
+  {\bfseries\color{accent}#1}\\
+  {\small\itshape #2, #4}\hfill{\small\color{meta}#3}\par\nopagebreak[4]}
+
+%% \dated{date}{text} -- hanging date column for talks, service, etc.
+\newlength{\datecol}\setlength{\datecol}{5.6em}
+\newcommand{\dated}[2]{%
+  \par\addvspace{2pt}\noindent
+  \makebox[\datecol][l]{\small\color{meta}#1}%
+  \parbox[t]{\dimexpr\linewidth-\datecol\relax}{\raggedright #2}\par}
+
+%% \skillline{label}{items}
+\newcommand{\skillline}[2]{\par\addvspace{2pt}\noindent\textbf{#1:} #2\par}
+
+%% Highlight own name in author lists
+\newcommand{\me}{\textbf{Kololgi,~D.}}

@@ -5,13 +5,12 @@
 \fi
 \begin{itemize}
 \onlyacad{%
-\item Built a catalogue of cosmic-web environments for 7.7 million DESI Bright Galaxy Survey galaxies, with 256 posterior draws per galaxy. At fixed stellar mass, the environmental contrast in quenching varies across mass bins.
-\item Developed a 3D U-Net and flow-matching estimator for the tidal eigenvalues at each galaxy. Tested posterior coverage on two held-out mock surveys and identified departures from calibration.
-\item Developed a coarse-to-fine conditional flow model to draw full 3D density and tidal fields. On held-out simulations it improved single-cell probabilistic forecasts over a matched galaxy-count baseline.
-\item In first-author work published in RASTI, trained a graph attention network on the Delaunay graph of IllustrisTNG galaxies to identify voids, walls, filaments and clusters.}
+\item Built a catalogue of cosmic-web environments for 7.7 million galaxies in the DESI Bright Galaxy Survey. It gives each galaxy a probability of occupying a void, sheet, filament or knot, so analyses of galaxy populations can account for uncertainty in their environments.
+\item Used the catalogue to ask where galaxies cease forming stars. After matching galaxies in stellar mass and redshift, the difference in quenched fraction between knots and voids was largest at lower stellar masses.
+\item Tested whether a reconstructed web preserves the tendency of nearby galaxies to occupy filaments together. Joint field reconstructions retained associations that independent galaxy-by-galaxy draws lost. A simple spatial template recovered much of the same signal on held-out simulations.
+\item Showed in IllustrisTNG that the geometry of neighbouring galaxies can distinguish four environments defined by the underlying dark matter, using a graph attention network trained on galaxy positions.}
 \onlyind{%
-\item Built a simulation-trained inference pipeline for sparse galaxy surveys. Paired a 3D U-Net with a flow-matching estimator and generated 256 posterior samples for each of \textbf{7.7 million galaxies}.
-\item Designed a coarse-to-fine generative model that samples entire 3D fields jointly. It improved forecasts of local density and tidal structure over a galaxy-count baseline on held-out simulations.
-\item Tested what joint generation adds by preserving each cell's predicted distribution while changing how samples were paired across cells. Joint samples retained short-range filament associations lost under independent sampling. A simple spatial template recovered much of that signal.
-\item Trained a graph attention network to classify simulated galaxies by their dark-matter environments. Published the method as first author in RASTI.}
+\item Built a 3D U-Net and conditional flow model to infer the local tidal field from sparse galaxy positions. Generated 256 posterior samples for each of \textbf{7.7 million DESI galaxies} and tested uncertainty calibration on two held-out mock surveys.
+\item Developed a coarse-to-fine generative model for entire 3D density and tidal fields. It improved local probabilistic forecasts over a galaxy-count baseline on held-out simulations.
+\item Designed a controlled evaluation that held each location's predictive distribution fixed while varying spatial dependence. Joint samples recovered short-range filament associations lost under independent sampling. A simple spatial template reproduced much of the gain.}
 \end{itemize}
